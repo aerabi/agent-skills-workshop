@@ -2,8 +2,11 @@
 node_modules/
 dist/
 *.tar.gz
-.agents/
-.claude/
+skills-lock.json
+lab/
+.agents/skills/*
+!.agents/skills/setup-workshop/
+.claude/skills/*
+!.claude/skills/setup-workshop/
 .opencode/
 .github/skills/
-skills-lock.json

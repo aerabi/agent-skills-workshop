@@ -7,18 +7,25 @@ file="${1:?usage: check-commit-message.sh <message-file>}"
 errors=0
 fail() { echo "error: $1" >&2; errors=$((errors + 1)); }
 
-subject="$(sed -n '1p' "$file")"
-pattern='^(feat|fix|perf|refactor|test|docs|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+codes='rewind|boom|lock|bug|sparkles|zap|recycle|white_check_mark|memo|green_heart|construction_worker|arrow_up|package|hammer|wrench|truck|fire|art|alembic|bookmark'
+pattern="^:(${codes}):(\\([a-z0-9._/-]+\\):)? .+"
 
-[[ "$subject" =~ $pattern ]] || fail "subject must match type(scope): text, got: $subject"
-[ "${#subject}" -le 50 ] || fail "subject is ${#subject} characters, the limit is 50"
+subject="$(sed -n '1p' "$file")"
+
+if [[ ! "$subject" =~ $pattern ]]; then
+  fail "subject must look like ':sparkles:(scope): text' or ':sparkles: text' using an emoji from references/gitmoji.md, got: $subject"
+fi
+
+text="$(printf '%s' "$subject" | sed -E "s/^:[a-z_]+:(\\([^)]*\\):)? ?//")"
+[ "${#text}" -le 50 ] || fail "subject text is ${#text} characters, the limit is 50"
 [[ "$subject" != *. ]] || fail "subject must not end with a period"
 
-second="$(sed -n '2p' "$file")"
-[ -z "$second" ] || fail "line 2 must be blank"
+if [ "$(wc -l < "$file")" -gt 1 ]; then
+  second="$(sed -n '2p' "$file")"
+  [ -z "$second" ] || fail "line 2 must be blank"
+fi
 
 awk 'NR > 2 && length($0) > 72 { exit 1 }' "$file" || fail "body lines must wrap at 72 columns"
-grep -Eq '^Refs: [A-Z][A-Z0-9]+-[0-9]+$' "$file" || fail "missing footer 'Refs: ABC-123'"
 
 if [ "$errors" -gt 0 ]; then
   exit 1

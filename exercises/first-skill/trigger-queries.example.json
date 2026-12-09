@@ -1,6 +1,6 @@
 [
   { "query": "can you write the commit message for what i just staged", "should_trigger": true },
-  { "query": "ok ship it - commit this with a proper message pls, ticket is ABC-42", "should_trigger": true },
+  { "query": "ok ship it - commit this with a proper message pls", "should_trigger": true },
   { "query": "squash these 5 commits into one and word it properly", "should_trigger": true },
   { "query": "explain what git rebase --onto does", "should_trigger": false },
   { "query": "write a changelog entry for the 2.3 release", "should_trigger": false },
