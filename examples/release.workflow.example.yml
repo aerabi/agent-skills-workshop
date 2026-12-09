@@ -1,0 +1,39 @@
+# Example only. Copy to .github/workflows/release.yml in YOUR skill repo.
+# Not run end-to-end for this workshop: read it, then adapt it.
+name: Release skill
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Tag must match VERSION
+        env:
+          TAG: ${{ github.ref_name }}
+        run: test "$TAG" = "v$(cat skills/commit-message/VERSION)"
+      - name: Build deterministic tarball
+        run: |
+          mkdir dist
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+              --mtime='2026-01-01 00:00:00Z' \
+              -czf "dist/commit-message-$(cat skills/commit-message/VERSION).tar.gz" \
+              -C skills commit-message
+          (cd dist && sha256sum *.tar.gz > SHA256SUMS)
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: dist/*.tar.gz
+      - name: Create draft release for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --verify-tag --draft --generate-notes
