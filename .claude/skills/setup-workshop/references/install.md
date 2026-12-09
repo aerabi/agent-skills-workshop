@@ -1,8 +1,8 @@
-# Install commands
+# Install Commands
 
 Use only these. Pick the row for the user's operating system, check that the package manager exists, and show the command before running it.
 
-## git (required)
+## Git (Required)
 
 | System | Command |
 | ------ | ------- |
@@ -11,7 +11,7 @@ Use only these. Pick the row for the user's operating system, check that the pac
 | Debian, Ubuntu | `sudo apt-get install -y git` |
 | Fedora | `sudo dnf install -y git` |
 
-## Node.js 22.20 or newer (required)
+## Node.js 22.20 or Newer (Required)
 
 | System | Command |
 | ------ | ------- |
@@ -22,7 +22,7 @@ Use only these. Pick the row for the user's operating system, check that the pac
 
 After installing, ask the user to open a new terminal, then run `node --version`.
 
-## GitHub CLI 2.90.0 or newer (optional)
+## GitHub CLI 2.90.0 or Newer (Optional)
 
 | System | Command |
 | ------ | ------- |
@@ -30,9 +30,9 @@ After installing, ask the user to open a new terminal, then run `node --version`
 | Windows | `winget install --id GitHub.cli -e` |
 | Linux | follow https://github.com/cli/cli/blob/trunk/docs/install_linux.md |
 
-Some labs also need a login. That is interactive and belongs to the user: tell them to run `gh auth login` themselves and follow the prompts. Never ask them to paste a token into the chat.
+Some labs also need a login. That is interactive and belongs to the user: Tell them to run `gh auth login` themselves and follow the prompts. Never ask them to paste a token into the chat.
 
-## Python 3.11 or newer (optional)
+## Python 3.11 or Newer (Optional)
 
 | System | Command |
 | ------ | ------- |

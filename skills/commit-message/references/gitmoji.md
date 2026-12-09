@@ -1,4 +1,4 @@
-# Gitmoji cheat sheet
+# Gitmoji Cheat Sheet
 
 This is a subset of [gitmoji](https://gitmoji.dev). Use the **first** row that matches.
 
@@ -16,6 +16,8 @@ This is a subset of [gitmoji](https://gitmoji.dev). Use the **first** row that m
 | `:green_heart:`         | 💚    | It fixes a broken CI build                            |
 | `:construction_worker:` | 👷    | It adds or changes CI workflows                       |
 | `:arrow_up:`            | ⬆️    | It upgrades dependencies                              |
+| `:heavy_plus_sign:`     | ➕    | It adds a dependency, including a skill added to `skills-lock.json` |
+| `:heavy_minus_sign:`    | ➖    | It removes a dependency, including a skill removed from the lock |
 | `:package:`             | 📦️    | It changes compiled files or packages                 |
 | `:hammer:`              | 🔨    | It adds or changes development scripts                |
 | `:wrench:`              | 🔧    | It adds or changes configuration files                |

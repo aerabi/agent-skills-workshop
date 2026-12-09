@@ -7,7 +7,7 @@ file="${1:?usage: check-commit-message.sh <message-file>}"
 errors=0
 fail() { echo "error: $1" >&2; errors=$((errors + 1)); }
 
-codes='rewind|boom|lock|bug|sparkles|zap|recycle|white_check_mark|memo|green_heart|construction_worker|arrow_up|package|hammer|wrench|truck|fire|art|alembic|bookmark'
+codes='rewind|boom|lock|bug|sparkles|zap|recycle|white_check_mark|memo|green_heart|construction_worker|arrow_up|heavy_plus_sign|heavy_minus_sign|package|hammer|wrench|truck|fire|art|alembic|bookmark'
 pattern="^:(${codes}):(\\([a-z0-9._/-]+\\):)? .+"
 
 subject="$(sed -n '1p' "$file")"

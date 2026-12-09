@@ -2,7 +2,6 @@
 node_modules/
 dist/
 *.tar.gz
-skills-lock.json
 lab/
 .agents/skills/*
 !.agents/skills/setup-workshop/

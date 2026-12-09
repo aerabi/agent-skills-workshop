@@ -7,7 +7,7 @@ metadata:
   version: "0.1.0"
 ---
 
-# Set up the workshop
+# Set Up the Workshop
 
 The person you are helping may not be technical. Use plain words, explain each step before you do it, and ask one question at a time.
 
@@ -31,10 +31,9 @@ The person you are helping may not be technical. Use plain words, explain each s
    ```
 
 6. Offer, do not impose, the optional tools. Say which labs need them (see table). Skipping them is fine.
-7. Offer to turn off the `skills` CLI's anonymous telemetry for this terminal session only: `export DISABLE_TELEMETRY=1` (PowerShell: `$env:DISABLE_TELEMETRY=1`). Do not edit shell profile files.
-8. Finish by telling the user what is ready and pointing them to section 1 of `README.md`.
+7. Finish by telling the user what is ready and pointing them to section 1 of `README.md`.
 
-## What the workshop needs
+## What the Workshop Needs
 
 | Tool | Needed | Minimum | Used for |
 | ---- | ------ | ------- | -------- |
